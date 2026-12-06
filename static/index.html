@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local HR & Reports Assistant</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 16px; }
+    .controls { display: flex; gap: 8px; }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #main-chat {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      max-width: 80%;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); }
+    #main-form {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 20px 20px;
+      display: flex;
+      gap: 10px;
+    }
+    #main-input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    #main-send {
+      padding: 0 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Floating Intranet Popup Widget */
+    #popup-launcher {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    #popup-box {
+      display: none;
+      position: fixed;
+      bottom: 74px;
+      right: 20px;
+      width: 360px;
+      height: 460px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+    }
+    #popup-header {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #popup-messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+    }
+    .p-msg { padding: 8px 11px; border-radius: 8px; max-width: 85%; white-space: pre-wrap; font-size: 13px; }
+    .p-msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .p-msg.bot { align-self: flex-start; background: #e2e8f0; color: #0f172a; }
+    #popup-form { display: flex; border-top: 1px solid #cbd5e1; }
+    #popup-input { flex: 1; border: none; padding: 10px; outline: none; }
+    #popup-send { border: none; background: var(--accent); color: #fff; padding: 0 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Local Ollama HR & Reports Assistant</h1>
+    <div class="controls">
+      <button class="secondary" id="new-chat-btn" type="button">New Chat</button>
+    </div>
+  </header>
+
+  <main id="main-chat">
+    <div class="msg bot">Connected to local Ollama. Ask about your HR documents or local reports/repository.</div>
+  </main>
+
+  <form id="main-form">
+    <input id="main-input" type="text" placeholder="Ask about HR policies, leave rules, or local reports..." required />
+    <button id="main-send" type="submit">Send</button>
+  </form>
+
+  <!-- Floating Popup Widget (copy this block to embed on any intranet page) -->
+  <button id="popup-launcher" type="button">HR Popup</button>
+  <div id="popup-box">
+    <div id="popup-header">
+      <span>HR & Reports Assistant</span>
+      <button id="popup-close" type="button" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">&times;</button>
+    </div>
+    <div id="popup-messages">
+      <div class="p-msg bot">How can I help with HR docs or reports?</div>
+    </div>
+    <form id="popup-form">
+      <input id="popup-input" type="text" placeholder="Type a question..." required />
+      <button id="popup-send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+    let mainSessionId = null;
+    let popupSessionId = null;
+
+    function addBubble(container, text, cls) {
+      const el = document.createElement("div");
+      el.className = cls;
+      el.textContent = text;
+      container.appendChild(el);
+      container.scrollTop = container.scrollHeight;
+      return el;
+    }
+
+    async function sendChat(message, sessionId) {
+      const res = await fetch(`${API_BASE}/api/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, session_id: sessionId }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    // Full-page chat
+    const mainChat = document.getElementById("main-chat");
+    const mainForm = document.getElementById("main-form");
+    const mainInput = document.getElementById("main-input");
+
+    mainForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = mainInput.value.trim();
+      if (!text) return;
+      addBubble(mainChat, text, "msg user");
+      mainInput.value = "";
+      mainInput.disabled = true;
+      const pending = addBubble(mainChat, "Querying local Ollama & searching drive...", "msg bot");
+      try {
+        const data = await sendChat(text, mainSessionId);
+        mainSessionId = data.session_id;
+        pending.textContent = data.reply;
+      } catch (err) {
+        pending.textContent = `Error: ${err.message}`;
+      } finally {
+        mainInput.disabled = false;
+        mainInput.focus();
+      }
+    });
+
+    document.getElementById("new-chat-btn").addEventListener("click", async () => {
+      if (mainSessionId) {
+        await fetch(`${API_BASE}/api/reset`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: "", session_id: mainSessionId }),
+        });
+      }
+      mainSessionId = null;
+      mainChat.innerHTML = '<div class="msg bot">Session cleared. Ready for a new question.</div>';
+    });
+
+    // Popup chat
+    const popupBox = document.getElementById("popup-box");
+    const popupMessages = document.getElementById("popup-messages");
+    const popupForm = document.getElementById("popup-form");
+    const popupInput = document.getElementById("popup-input");
+
+    document.getElementById("popup-launcher").addEventListener("click", () => {
+      popupBox.style.display = popupBox.style.display === "flex" ? "none" : "flex";
+    });
+    document.getElementById("popup-close").addEventListener("click", () => {
+      popupBox.style.display = "none";
+    });
+
+    popupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = popupInput.value.trim();
+      if (!text) return;
+      addBubble(popupMessages, text, "p-msg user");
+      popupInput.value = "";
+      popupInput.disabled = true;
+      const pending = addBubble(popupMessages, "Searching local files...", "p-msg bot");
+      try {
+        const data = await sendChat(text, popupSessionId);
+        popupSessionId = data.session_id;
+        pending.textContent = data.reply;
+      } catch (err) {
+        pending.textContent = `Error: ${err.message}`;
+      } finally {
+        popupInput.disabled = false;
+        popupInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

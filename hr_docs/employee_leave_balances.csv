@@ -1,0 +1,9 @@
+employee_id,full_name,department,role,employment_type,start_date,annual_leave_days,personal_leave_days,remote_days_used_ytd,manager_id
+E1001,Sarah Jenkins,Engineering,Senior Backend Engineer,Full-Time,2022-03-14,14.5,18.0,4,E1010
+E1002,Marcus Vance,People & Culture,HR Business Partner,Full-Time,2021-08-01,22.0,12.5,0,E1015
+E1003,Priya Nair,Finance,Management Accountant,Full-Time,2024-01-15,9.0,6.5,2,E1012
+E1004,Liam O'Connor,Engineering,Platform Engineer,Full-Time,2023-06-19,31.5,14.0,10,E1010
+E1005,Chloe Tan,Product,Product Designer,Part-Time (0.8),2024-09-02,11.2,7.5,0,E1014
+E1006,David Mensah,Customer Operations,Support Team Lead,Full-Time,2020-11-09,19.0,24.0,5,E1016
+E1007,Hannah Abbott,Engineering,Junior QA Analyst,Full-Time,2026-10-12,3.0,1.5,0,E1010
+E1008,Rajesh Sharma,Data & Analytics,BI Developer,Full-Time,2023-02-27,26.0,11.0,15,E1012
